@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Maldivian Lacquerware Vase — Lost Souvenirs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1410;
+    --sand: #f5f0e8;
+    --warm: #e8ddd0;
+    --coral: #c8593a;
+    --gold: #b8923a;
+    --teal: #2a6b6a;
+    --muted: #7a6f64;
+    --border: rgba(26,20,16,0.12);
+    --nav-h: 64px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--sand);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-h);
+    display: flex; align-items: center;
+    padding: 0 28px;
+    gap: 0;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600; letter-spacing: .04em;
+    color: var(--ink); text-decoration: none; margin-right: auto;
+  }
+  .nav-links { display: flex; align-items: center; gap: 0; }
+  .nav-links a {
+    font-size: .8rem; font-weight: 400; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none;
+    padding: 8px 14px; opacity: .7; transition: opacity .2s;
+  }
+  .nav-links a:hover, .nav-links a.active { opacity: 1; }
+  .nav-icons { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
+  .nav-icon {
+    display: flex; align-items: center; gap: 5px;
+    font-size: .72rem; font-weight: 400; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none;
+    padding: 6px 10px; border: 1px solid var(--border); border-radius: 20px;
+    opacity: .8; transition: all .2s; white-space: nowrap;
+  }
+  .nav-icon:hover { opacity: 1; background: var(--warm); }
+  .nav-icon svg { width: 14px; height: 14px; }
+  .cart-icon { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+  .cart-icon:hover { background: #2e2620; }
+  .cart-badge {
+    background: var(--coral); color: #fff; border-radius: 50%;
+    width: 16px; height: 16px; font-size: .6rem; display: flex;
+    align-items: center; justify-content: center; font-weight: 500;
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    padding: 16px 48px; font-size: .75rem; color: var(--muted);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--ink); }
+  .breadcrumb span { margin: 0 8px; }
+
+  /* ══════════════════════════════════
+     PRODUCT PAGE
+  ══════════════════════════════════ */
+  .product-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; max-width: 1200px; margin: 0 auto;
+    padding: 0 48px 80px;
+  }
+
+  /* Gallery */
+  .product-gallery { padding-right: 48px; }
+  .main-img {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--warm);
+    border-radius: 2px; overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .main-img-placeholder {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; opacity: .15; user-select: none;
+  }
+  .img-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--coral); color: #fff;
+    font-size: .65rem; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+  }
+  .thumb-row { display: flex; gap: 8px; margin-top: 10px; }
+  .thumb {
+    width: 72px; height: 72px; background: var(--warm);
+    border-radius: 2px; cursor: pointer; border: 2px solid transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; transition: border-color .2s;
+  }
+  .thumb.active, .thumb:hover { border-color: var(--ink); }
+
+  /* Info */
+  .product-info { padding-left: 32px; }
+  .product-category {
+    font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--teal); font-weight: 500; margin-bottom: 10px;
+  }
+  .product-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem; font-weight: 300; line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .product-title em { font-style: italic; color: var(--coral); }
+  .product-subtitle {
+    font-size: .85rem; color: var(--muted); margin-bottom: 20px;
+  }
+
+  /* Rating */
+  .product-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .rating-count { font-size: .8rem; color: var(--muted); }
+
+  /* Price */
+  .price-block { margin-bottom: 24px; }
+  .price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .price-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: var(--ink);
+  }
+  .price-alt { font-size: .9rem; color: var(--muted); }
+  .price-toggle {
+    display: flex; gap: 0; border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden; width: fit-content; margin-top: 8px;
+  }
+  .price-toggle button {
+    font-size: .7rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; padding: 5px 14px; border: none;
+    background: none; cursor: pointer; color: var(--muted); transition: all .2s;
+  }
+  .price-toggle button.active { background: var(--ink); color: var(--sand); }
+
+  /* Story */
+  .story-block {
+    background: var(--warm); border-radius: 4px; padding: 20px 22px;
+    margin-bottom: 24px; border-left: 3px solid var(--coral);
+  }
+  .story-label {
+    font-size: .65rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--coral); font-weight: 500; margin-bottom: 8px;
+  }
+  .story-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic; line-height: 1.7; color: var(--ink);
+  }
+
+  /* Personalization */
+  .personalization-block { margin-bottom: 24px; }
+  .section-label {
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    font-weight: 500; color: var(--muted); margin-bottom: 10px;
+  }
+  .pers-options { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .pers-btn {
+    font-size: .75rem; padding: 7px 14px; border: 1px solid var(--border);
+    background: none; border-radius: 20px; cursor: pointer;
+    transition: all .2s; color: var(--ink);
+  }
+  .pers-btn.active, .pers-btn:hover {
+    background: var(--ink); color: var(--sand); border-color: var(--ink);
+  }
+  .pers-input {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+    border-radius: 4px; background: #fff; font-family: 'DM Sans', sans-serif;
+    font-size: .85rem; color: var(--ink); outline: none;
+    transition: border-color .2s;
+  }
+  .pers-input:focus { border-color: var(--teal); }
+
+  /* Add to cart */
+  .atc-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .qty-picker {
+    display: flex; align-items: center; border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+  }
+  .qty-btn {
+    width: 36px; height: 46px; border: none; background: var(--warm);
+    font-size: 1.1rem; cursor: pointer; transition: background .2s;
+  }
+  .qty-btn:hover { background: var(--warm); }
+  .qty-val {
+    width: 40px; text-align: center; font-size: .9rem; font-weight: 500;
+    border: none; background: none; outline: none;
+  }
+  .btn-primary {
+    flex: 1; padding: 0 24px; height: 46px;
+    background: var(--ink); color: var(--sand); border: none;
+    font-family: 'DM Sans', sans-serif; font-size: .75rem;
+    font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+    cursor: pointer; border-radius: 4px; transition: background .2s;
+  }
+  .btn-primary:hover { background: #2e2620; }
+  .btn-wishlist {
+    width: 46px; height: 46px; border: 1px solid var(--border);
+    background: none; border-radius: 4px; cursor: pointer;
+    font-size: 1.1rem; transition: all .2s;
+  }
+  .btn-wishlist:hover { background: var(--warm); }
+  .shipping-note {
+    font-size: .75rem; color: var(--muted); display: flex;
+    align-items: center; gap: 6px;
+  }
+
+  /* Tabs */
+  .product-tabs { max-width: 1200px; margin: 0 auto; padding: 0 48px 60px; }
+  .tab-bar {
+    display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 36px;
+  }
+  .tab-btn {
+    font-size: .75rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; padding: 12px 20px; border: none;
+    background: none; cursor: pointer; color: var(--muted);
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all .2s;
+  }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--coral); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Details tab */
+  .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .detail-row { display: flex; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+    font-size: .85rem;
+  }
+  .detail-key { color: var(--muted); }
+
+  /* Reviews */
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+  .review-summary { display: flex; align-items: center; gap: 20px; }
+  .big-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; line-height: 1;
+  }
+  .review-card {
+    background: #fff; border-radius: 4px; padding: 20px 24px;
+    margin-bottom: 14px; border: 1px solid var(--border);
+  }
+  .review-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .reviewer-name { font-weight: 500; font-size: .9rem; }
+  .review-date { font-size: .75rem; color: var(--muted); }
+  .review-text { font-size: .88rem; line-height: 1.65; color: var(--ink); }
+  .verified-badge {
+    font-size: .65rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal); font-weight: 500; margin-top: 8px;
+  }
+
+  /* Related products */
+  .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .related-card { cursor: pointer; }
+  .related-img {
+    width: 100%; aspect-ratio: 1;
+    background: var(--warm); border-radius: 2px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; transition: transform .3s; overflow: hidden;
+  }
+  .related-card:hover .related-img { transform: scale(1.02); }
+  .related-name { font-size: .85rem; font-weight: 500; margin-bottom: 4px; }
+  .related-price { font-size: .8rem; color: var(--muted); }
+
+  /* ══════════════════════════════════
+     BLOG PAGE
+  ══════════════════════════════════ */
+  .blog-hero {
+    background: var(--ink); color: var(--sand);
+    padding: 80px 48px 60px; text-align: center;
+  }
+  .blog-hero-label {
+    font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--coral); margin-bottom: 16px;
+  }
+  .blog-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; margin-bottom: 16px;
+  }
+  .blog-hero h1 em { font-style: italic; color: var(--gold); }
+  .blog-hero p { max-width: 520px; margin: 0 auto; opacity: .7; font-size: .9rem; }
+
+  .blog-filters {
+    max-width: 1100px; margin: 40px auto 0; padding: 0 48px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-size: .72rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; padding: 7px 16px;
+    border: 1px solid var(--border); border-radius: 20px;
+    background: none; cursor: pointer; color: var(--muted); transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--ink); color: var(--sand); border-color: var(--ink);
+  }
+
+  .blog-grid {
+    max-width: 1100px; margin: 40px auto 80px;
+    padding: 0 48px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto;
+    gap: 20px;
+  }
+  .blog-card { background: #fff; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; transition: transform .25s; }
+  .blog-card:hover { transform: translateY(-3px); }
+  .blog-card.featured { grid-row: 1 / 3; }
+  .blog-thumb {
+    width: 100%; background: var(--warm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .blog-card.featured .blog-thumb { height: 320px; font-size: 5rem; }
+  .blog-card:not(.featured) .blog-thumb { height: 140px; }
+  .blog-body { padding: 18px 20px; }
+  .blog-tag {
+    font-size: .65rem; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--coral); margin-bottom: 8px;
+  }
+  .blog-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; line-height: 1.3; margin-bottom: 8px;
+  }
+  .blog-card.featured .blog-title { font-size: 1.8rem; }
+  .blog-excerpt { font-size: .8rem; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+  .blog-meta-row { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+
+  /* ══════════════════════════════════
+     ACCOUNT PAGE
+  ══════════════════════════════════ */
+  .account-layout {
+    max-width: 900px; margin: 40px auto 80px; padding: 0 48px;
+    display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+  }
+  .account-sidebar { }
+  .account-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--warm); display: flex; align-items: center;
+    justify-content: center; font-size: 1.8rem; margin-bottom: 14px;
+  }
+  .account-name { font-weight: 600; font-size: 1rem; margin-bottom: 2px; }
+  .account-email { font-size: .78rem; color: var(--muted); margin-bottom: 20px; }
+  .account-nav a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; border-radius: 4px; font-size: .83rem;
+    color: var(--ink); text-decoration: none; margin-bottom: 2px;
+    transition: background .15s;
+  }
+  .account-nav a:hover, .account-nav a.active { background: var(--warm); }
+  .account-nav a.active { font-weight: 500; }
+
+  .account-panel { display: none; }
+  .account-panel.active { display: block; }
+  .panel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; margin-bottom: 24px;
+  }
+
+  /* Login card */
+  .auth-card {
+    max-width: 420px; margin: 60px auto 80px;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 6px; padding: 36px 40px; text-align: center;
+  }
+  .auth-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; margin-bottom: 6px;
+  }
+  .auth-sub { font-size: .85rem; color: var(--muted); margin-bottom: 28px; }
+  .form-group { margin-bottom: 14px; text-align: left; }
+  .form-label { font-size: .72rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+    border-radius: 4px; font-family: 'DM Sans', sans-serif;
+    font-size: .88rem; color: var(--ink); background: #fff; outline: none;
+    transition: border-color .2s;
+  }
+  .form-input:focus { border-color: var(--teal); }
+  .auth-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; }
+  .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .auth-divider span { font-size: .72rem; color: var(--muted); }
+  .btn-outline {
+    width: 100%; padding: 10px; border: 1px solid var(--border);
+    background: none; border-radius: 4px; font-family: 'DM Sans', sans-serif;
+    font-size: .83rem; cursor: pointer; transition: all .2s; color: var(--ink);
+  }
+  .btn-outline:hover { background: var(--warm); }
+  .btn-full { width: 100%; padding: 12px; }
+
+  /* Orders */
+  .order-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 4px;
+    padding: 18px 20px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .order-id { font-weight: 600; font-size: .9rem; margin-bottom: 3px; }
+  .order-date { font-size: .78rem; color: var(--muted); }
+  .order-status {
+    font-size: .7rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+  }
+  .status-delivered { background: #e8f5e9; color: #2e7d32; }
+  .status-shipped { background: #e3f2fd; color: #1565c0; }
+  .status-processing { background: #fff8e1; color: #f57f17; }
+
+  /* Wishlist */
+  .wishlist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .wishlist-item { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .wishlist-thumb { width: 100%; aspect-ratio: 1; background: var(--warm); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .wishlist-body { padding: 12px 14px; }
+  .wishlist-name { font-size: .88rem; font-weight: 500; margin-bottom: 4px; }
+  .wishlist-price { font-size: .8rem; color: var(--muted); margin-bottom: 10px; }
+
+  /* Loyalty */
+  .loyalty-card {
+    background: linear-gradient(135deg, var(--ink) 0%, #3d2f1f 100%);
+    color: var(--sand); border-radius: 8px; padding: 28px 28px 24px;
+    margin-bottom: 24px; position: relative; overflow: hidden;
+  }
+  .loyalty-card::before {
+    content: 'LS'; position: absolute; right: -10px; bottom: -20px;
+    font-family: 'Cormorant Garamond', serif; font-size: 9rem; font-weight: 600;
+    opacity: .06; line-height: 1;
+  }
+  .loyalty-tier {
+    font-size: .65rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .loyalty-points {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; line-height: 1; margin-bottom: 4px;
+  }
+  .loyalty-sub { font-size: .8rem; opacity: .7; margin-bottom: 20px; }
+  .loyalty-bar-wrap { background: rgba(255,255,255,.15); border-radius: 10px; height: 6px; margin-bottom: 8px; }
+  .loyalty-bar { background: var(--gold); border-radius: 10px; height: 100%; width: 62%; }
+  .loyalty-progress-label { font-size: .72rem; opacity: .65; }
+  .loyalty-perks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .perk-card {
+    background: var(--warm); border-radius: 4px; padding: 14px 16px;
+    border: 1px solid var(--border); text-align: center;
+  }
+  .perk-icon { font-size: 1.6rem; margin-bottom: 8px; }
+  .perk-name { font-size: .8rem; font-weight: 500; margin-bottom: 3px; }
+  .perk-desc { font-size: .72rem; color: var(--muted); }
+
+  /* ══════════════════════════════════
+     CART PAGE
+  ══════════════════════════════════ */
+  .cart-layout {
+    max-width: 1000px; margin: 40px auto 80px; padding: 0 48px;
+    display: grid; grid-template-columns: 1fr 320px; gap: 32px;
+  }
+  .cart-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 24px; }
+  .cart-item {
+    display: flex; gap: 16px; padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item-img {
+    width: 80px; height: 80px; background: var(--warm);
+    border-radius: 2px; flex-shrink: 0; display: flex;
+    align-items: center; justify-content: center; font-size: 2rem;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 500; font-size: .92rem; margin-bottom: 4px; }
+  .cart-item-variant { font-size: .78rem; color: var(--muted); margin-bottom: 8px; }
+  .cart-item-actions { display: flex; align-items: center; gap: 12px; }
+  .cart-remove { font-size: .72rem; color: var(--muted); cursor: pointer; text-decoration: underline; border: none; background: none; }
+  .cart-item-price { font-weight: 600; font-size: .95rem; text-align: right; }
+
+  .order-summary { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 22px 22px; align-self: start; position: sticky; top: 80px; }
+  .summary-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 18px; }
+  .summary-row { display: flex; justify-content: space-between; font-size: .85rem; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .summary-total { font-weight: 600; font-size: 1rem; border: none; padding-top: 10px; }
+  .promo-row { display: flex; gap: 8px; margin: 12px 0; }
+  .promo-input {
+    flex: 1; padding: 8px 12px; border: 1px solid var(--border);
+    border-radius: 4px; font-size: .82rem; font-family: 'DM Sans', sans-serif; outline: none;
+  }
+  .btn-sm { padding: 8px 14px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; border: none; background: var(--ink); color: var(--sand); border-radius: 4px; cursor: pointer; }
+
+  /* ══════════════════════════════════
+     CHECKOUT PAGE
+  ══════════════════════════════════ */
+  .checkout-layout {
+    max-width: 960px; margin: 40px auto 80px; padding: 0 48px;
+    display: grid; grid-template-columns: 1fr 320px; gap: 32px;
+  }
+  .checkout-steps { display: flex; gap: 0; margin-bottom: 32px; }
+  .step-item { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+  .step-item:not(:last-child)::after {
+    content: ''; position: absolute; top: 14px; left: 60%; width: 80%;
+    height: 1px; background: var(--border);
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--border); display: flex; align-items: center;
+    justify-content: center; font-size: .75rem; font-weight: 600;
+    background: var(--sand); position: relative; z-index: 1; margin-bottom: 6px;
+    transition: all .3s;
+  }
+  .step-item.done .step-num { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .step-item.active .step-num { background: var(--ink); border-color: var(--ink); color: var(--sand); }
+  .step-label { font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .step-item.active .step-label { color: var(--ink); font-weight: 500; }
+
+  .checkout-section { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 24px 24px 20px; margin-bottom: 16px; }
+  .checkout-section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 18px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .form-row.full { grid-template-columns: 1fr; }
+
+  .payment-method { display: flex; flex-direction: column; gap: 10px; }
+  .payment-option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; border: 1.5px solid var(--border);
+    border-radius: 4px; cursor: pointer; transition: border-color .2s;
+  }
+  .payment-option.selected { border-color: var(--teal); background: #f0f7f7; }
+  .payment-option input[type=radio] { accent-color: var(--teal); }
+  .payment-option-info { flex: 1; }
+  .payment-option-name { font-weight: 500; font-size: .88rem; }
+  .payment-option-desc { font-size: .75rem; color: var(--muted); }
+  .payment-logo { font-size: 1.4rem; }
+
+  .shipping-options { display: flex; flex-direction: column; gap: 10px; }
+  .shipping-option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border: 1.5px solid var(--border);
+    border-radius: 4px; cursor: pointer; transition: border-color .2s;
+  }
+  .shipping-option.selected { border-color: var(--teal); }
+  .shipping-option-info { flex: 1; }
+  .shipping-name { font-weight: 500; font-size: .88rem; }
+  .shipping-days { font-size: .75rem; color: var(--muted); }
+  .shipping-price { font-weight: 600; font-size: .9rem; }
+
+  /* Order Confirmation */
+  .confirm-card {
+    max-width: 560px; margin: 60px auto 80px; background: #fff;
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 48px 40px; text-align: center;
+  }
+  .confirm-icon { font-size: 3rem; margin-bottom: 16px; }
+  .confirm-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; margin-bottom: 8px; }
+  .confirm-sub { font-size: .88rem; color: var(--muted); margin-bottom: 24px; }
+  .confirm-order-num {
+    background: var(--warm); border-radius: 4px; padding: 16px 20px;
+    margin-bottom: 24px; font-size: .88rem;
+  }
+
+  /* ══════════════════════════════════
+     CONTACT PAGE
+  ══════════════════════════════════ */
+  .contact-layout {
+    max-width: 1000px; margin: 40px auto 80px; padding: 0 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  }
+  .contact-title { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; margin-bottom: 12px; }
+  .contact-channels { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .channel-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; background: #fff; border: 1px solid var(--border);
+    border-radius: 4px; text-decoration: none; color: var(--ink);
+    transition: transform .2s;
+  }
+  .channel-card:hover { transform: translateX(4px); }
+  .channel-icon { font-size: 1.5rem; }
+  .channel-name { font-weight: 500; font-size: .88rem; }
+  .channel-handle { font-size: .78rem; color: var(--muted); }
+  .map-placeholder {
+    width: 100%; height: 220px; background: var(--warm);
+    border-radius: 4px; display: flex; align-items: center;
+    justify-content: center; margin-top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--muted); font-style: italic;
+    border: 1px solid var(--border); flex-direction: column; gap: 8px;
+  }
+
+  /* ══════════════════════════════════
+     FAQ PAGE
+  ══════════════════════════════════ */
+  .faq-layout { max-width: 720px; margin: 40px auto 80px; padding: 0 48px; }
+  .faq-page-title { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; margin-bottom: 8px; }
+  .faq-subtitle { color: var(--muted); font-size: .88rem; margin-bottom: 32px; }
+  .faq-section-title { font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--coral); margin: 28px 0 12px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; cursor: pointer; font-weight: 500; font-size: .92rem;
+  }
+  .faq-chevron { transition: transform .25s; font-style: normal; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .faq-item.open .faq-a { max-height: 300px; }
+  .faq-a p { padding: 0 0 14px; font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+  /* ══════════════════════════════════
+     FOOTER
+  ══════════════════════════════════ */
+  footer {
+    background: var(--ink); color: var(--sand);
+    padding: 48px 48px 28px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
+  .footer-brand { }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 10px; }
+  .footer-tagline { font-size: .8rem; opacity: .55; line-height: 1.6; max-width: 240px; }
+  .footer-col-title { font-size: .65rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { font-size: .82rem; color: var(--sand); opacity: .6; text-decoration: none; transition: opacity .2s; }
+  .footer-links a:hover { opacity: 1; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; display: flex; justify-content: space-between; font-size: .75rem; opacity: .4; }
+
+  /* ── Toasts & Misc ── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--ink); color: var(--sand); padding: 12px 20px;
+    border-radius: 4px; font-size: .85rem; transform: translateY(80px); opacity: 0;
+    transition: all .35s; pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 768px) {
+    .product-layout { grid-template-columns: 1fr; padding: 0 20px 60px; }
+    .product-gallery { padding-right: 0; margin-bottom: 32px; }
+    .product-info { padding-left: 0; }
+    .related-grid { grid-template-columns: repeat(2, 1fr); }
+    .cart-layout, .checkout-layout { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .blog-card.featured { grid-row: auto; }
+    .details-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .account-layout { grid-template-columns: 1fr; }
+    nav { padding: 0 16px; }
+    .nav-links a { padding: 8px 8px; font-size: .72rem; }
+    .breadcrumb, .product-tabs { padding: 16px 20px; }
+    .blog-filters, .blog-grid { padding: 0 20px; }
+    .contact-layout, .faq-layout, .cart-layout, .checkout-layout { padding: 0 20px; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .footer-grid { padding: 0; }
+    footer { padding: 36px 20px 20px; }
+    .wishlist-grid { grid-template-columns: repeat(2, 1fr); }
+    .loyalty-perks { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('product')">Lost Souvenirs</a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('product')" id="nav-product">Shop</a>
+    <a href="#" onclick="showPage('blog')" id="nav-blog">Blog</a>
+    <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+    <a href="#" onclick="showPage('faq')" id="nav-faq">FAQ</a>
+  </div>
+  <div class="nav-icons">
+    <a href="#" class="nav-icon" onclick="showPage('account')" id="nav-account" title="Account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Account</span>
+    </a>
+    <a href="#" class="nav-icon cart-icon" onclick="showPage('cart')" id="nav-cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span>Cart</span>
+      <span class="cart-badge">2</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ══ PRODUCT PAGE ══ -->
+<div class="page active" id="page-product">
+  <div class="breadcrumb">
+    <a href="#">Home</a><span>›</span>
+    <a href="#">Lacquerware</a><span>›</span>
+    Maldivian Lacquerware Vase
+  </div>
+
+  <div class="product-layout">
+    <!-- Gallery -->
+    <div class="product-gallery">
+      <div class="main-img" id="main-product-img" style="background:#fff;">
+        <span class="img-badge">Handcrafted</span>
+        <img id="main-img-el" src="https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764942232_001-029-7-600x600.jpg" alt="Maldivian Lacquerware Vase" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      </div>
+      <div class="thumb-row">
+        <div class="thumb active" onclick="switchImg(this,'https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764942232_001-029-7-600x600.jpg')"><img src="https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764942232_001-029-7-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""/></div>
+        <div class="thumb" onclick="switchImg(this,'https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764946016_001-052-2-10-600x600.jpg')"><img src="https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764946016_001-052-2-10-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""/></div>
+        <div class="thumb" onclick="switchImg(this,'https://lostsouvenirs.mv/wp-content/uploads/2025/12/001-052-600x600.jpg')"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/001-052-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""/></div>
+        <div class="thumb" onclick="switchImg(this,'https://lostsouvenirs.mv/wp-content/uploads/2025/12/009-018-600x600.jpg')"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/009-018-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""/></div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-info">
+      <div class="product-category">Laajehun · Lacquerware</div>
+      <h1 class="product-title">Maldivian<br>Lacquerware <em>Vase</em></h1>
+      <p class="product-subtitle">Hand-turned & painted by master artisan Ibrahim Manikufaanu, Feydhoo, Addu Atoll</p>
+
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-count">4.9 · 38 reviews</span>
+      </div>
+
+      <div class="price-block">
+        <div class="price-row">
+          <span class="price-main" id="price-display">$18.50 USD</span>
+          <span class="price-alt" id="price-alt">MVR 285</span>
+        </div>
+        <div class="price-toggle">
+          <button class="active" id="toggle-usd" onclick="switchCurrency('usd')">USD</button>
+          <button id="toggle-mvr" onclick="switchCurrency('mvr')">MVR</button>
+        </div>
+      </div>
+
+      <div class="story-block">
+        <div class="story-label">The Story Behind This Piece</div>
+        <p class="story-text">"This vase carries the geometric patterns of the Addu Atoll — a visual language passed down through Manikufaanu's family for five generations. The deep red comes from a natural resin called *laajehun*, applied layer by layer over weeks of careful work on a hand-powered lathe. Each stroke tells of the Indian Ocean trade routes that once brought spice and colour to these islands."</p>
+      </div>
+
+      <div class="personalization-block">
+        <div class="section-label">Personalization</div>
+        <div class="pers-options">
+          <button class="pers-btn active">No engraving</button>
+          <button class="pers-btn">Add name</button>
+          <button class="pers-btn">Custom message</button>
+          <button class="pers-btn">Gift wrap</button>
+        </div>
+        <input type="text" class="pers-input" placeholder="Enter your custom text (max 40 characters)…" maxlength="40"/>
+      </div>
+
+      <div class="atc-row">
+        <div class="qty-picker">
+          <button class="qty-btn" onclick="adjustQty(-1)">−</button>
+          <input type="number" class="qty-val" id="qty" value="1" min="1" readonly/>
+          <button class="qty-btn" onclick="adjustQty(1)">+</button>
+        </div>
+        <button class="btn-primary" onclick="addToCart()">Add to Cart</button>
+        <button class="btn-wishlist" onclick="addToWishlist()" title="Save to Wishlist">♡</button>
+      </div>
+      <p class="shipping-note">🚢 Free shipping on orders over MVR 500 · Delivered in 3–7 days</p>
+    </div>
+  </div>
+
+  <!-- Product Tabs -->
+  <div class="product-tabs">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('details', this)">Details</button>
+      <button class="tab-btn" onclick="switchTab('reviews', this)">Reviews (38)</button>
+      <button class="tab-btn" onclick="switchTab('related', this)">Related Products</button>
+    </div>
+
+    <!-- Details Tab -->
+    <div class="tab-panel active" id="tab-details">
+      <div class="details-grid">
+        <div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:18px;">Product Specifications</h3>
+          <div class="detail-row"><span class="detail-key">Material</span><span>Mango wood + natural lacquer resin</span></div>
+          <div class="detail-row"><span class="detail-key">Dimensions</span><span>H: 22cm · Ø: 10cm</span></div>
+          <div class="detail-row"><span class="detail-key">Weight</span><span>320g</span></div>
+          <div class="detail-row"><span class="detail-key">Technique</span><span>Laajehun (hand-turned lacquer)</span></div>
+          <div class="detail-row"><span class="detail-key">Origin</span><span>Feydhoo, Addu Atoll, Maldives</span></div>
+          <div class="detail-row"><span class="detail-key">Artisan</span><span>Ibrahim Manikufaanu</span></div>
+          <div class="detail-row"><span class="detail-key">Colours</span><span>Deep red, black, ivory</span></div>
+          <div class="detail-row"><span class="detail-key">Care</span><span>Wipe clean · Avoid moisture</span></div>
+        </div>
+        <div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:18px;">Cultural Significance</h3>
+          <p style="font-size:.88rem;line-height:1.7;color:var(--muted);">Laajehun is listed as a UNESCO intangible cultural heritage practice. The craft nearly disappeared in the 1980s when cheaper imported goods flooded the Maldivian market. Today, fewer than 30 master artisans carry this tradition — making every piece not just a souvenir, but an act of cultural preservation.</p>
+          <p style="font-size:.88rem;line-height:1.7;color:var(--muted);margin-top:12px;">The geometric patterns visible on this vase are called <em>thundu fai</em> — a motif historically reserved for royal household objects. Owning one connects you to centuries of Maldivian court culture.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Tab -->
+    <div class="tab-panel" id="tab-reviews">
+      <div class="reviews-header">
+        <div class="review-summary">
+          <span class="big-score">4.9</span>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:4px;">Based on 38 reviews</div>
+          </div>
+        </div>
+        <button class="btn-sm" onclick="showToast('Review form coming soon!')">Write a Review</button>
+      </div>
+      <div class="review-card">
+        <div class="review-meta">
+          <span class="reviewer-name">Sophia R. — London, UK</span>
+          <span class="review-date">April 2025</span>
+        </div>
+        <div class="stars" style="font-size:.85rem;margin-bottom:8px;">★★★★★</div>
+        <p class="review-text">Absolutely stunning piece. I bought this as a reminder of my stay in the Maldives and it sits beautifully on my mantlepiece. The craftsmanship is extraordinary — you can see the hours of work in every detail. The story card that came with it made it even more special.</p>
+        <div class="verified-badge">✓ Verified Purchase</div>
+      </div>
+      <div class="review-card">
+        <div class="review-meta">
+          <span class="reviewer-name">Ahmed T. — Dubai, UAE</span>
+          <span class="review-date">March 2025</span>
+        </div>
+        <div class="stars" style="font-size:.85rem;margin-bottom:8px;">★★★★★</div>
+        <p class="review-text">Gifted this to a colleague from the Maldives — he was genuinely moved. He said the pattern style brought back memories of his grandmother's home. Packaging was exceptional and arrived with a beautifully written card about the artisan.</p>
+        <div class="verified-badge">✓ Verified Purchase</div>
+      </div>
+      <div class="review-card">
+        <div class="review-meta">
+          <span class="reviewer-name">Marie L. — Paris, France</span>
+          <span class="review-date">February 2025</span>
+        </div>
+        <div class="stars" style="font-size:.85rem;margin-bottom:8px;">★★★★☆</div>
+        <p class="review-text">Beautiful, authentic work. The colours are even more vivid in person than in the photos. Shipping took a week to France which was perfectly reasonable. The personalised engraving was done tastefully. Highly recommend for anyone who wants a truly meaningful keepsake.</p>
+        <div class="verified-badge">✓ Verified Purchase</div>
+      </div>
+    </div>
+
+    <!-- Related Tab -->
+    <div class="tab-panel" id="tab-related">
+      <div class="related-grid">
+        <div class="related-card" onclick="showToast('Opening product…')">
+          <div class="related-img" style="overflow:hidden;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/009-018-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Kaashi Full Painted"/></div>
+          <div class="related-name">Kaashi (Painted Coconut Shell)</div>
+          <div class="related-price">MVR 150 · ~$9.75</div>
+        </div>
+        <div class="related-card" onclick="showToast('Opening product…')">
+          <div class="related-img" style="overflow:hidden;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/003-014-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Dhoni Wooden"/></div>
+          <div class="related-name">Dhoni Ruh Lakudi 24"</div>
+          <div class="related-price">MVR 7,500 · ~$487</div>
+        </div>
+        <div class="related-card" onclick="showToast('Opening product…')">
+          <div class="related-img" style="overflow:hidden;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/DSC_1139-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Maldivian Lady Doll"/></div>
+          <div class="related-name">Maldivian Lady Doll</div>
+          <div class="related-price">MVR 525 · ~$34</div>
+        </div>
+        <div class="related-card" onclick="showToast('Opening product…')">
+          <div class="related-img" style="overflow:hidden;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/008-051-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Key Chain Vase"/></div>
+          <div class="related-name">Key Chain Vase – Painted Wood</div>
+          <div class="related-price">MVR 50 · ~$3.25</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BLOG PAGE ══ -->
+<div class="page" id="page-blog">
+  <div class="blog-hero">
+    <div class="blog-hero-label">Stories & Culture</div>
+    <h1>The Lost <em>Journal</em></h1>
+    <p>Gift guides, Maldivian folklore, artisan stories, and dispatches from the atolls.</p>
+  </div>
+
+  <div class="blog-filters">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Gift Guides</button>
+    <button class="filter-btn">Maldivian Culture</button>
+    <button class="filter-btn">Travel Souvenirs</button>
+    <button class="filter-btn">New Launches</button>
+  </div>
+
+  <div class="blog-grid">
+    <div class="blog-card featured">
+      <div class="blog-thumb" style="height:320px;font-size:5rem;overflow:hidden;padding:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764942232_001-029-7-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Lacquerware"/></div>
+      <div class="blog-body">
+        <div class="blog-tag">Maldivian Culture</div>
+        <h2 class="blog-title">The Legend of the Lathe: A Five-Generation Story of Maldivian Lacquerware</h2>
+        <p class="blog-excerpt">Deep in the southern atoll of Addu, the rhythmic hum of a hand-powered lathe has echoed through the home of the Manikufaanu family since the reign of Sultan Ibrahim Nooruddeen. This is the story of how a craft nearly lost to modernity is finding new life.</p>
+        <div class="blog-meta-row"><span>By Lost Souvenirs</span><span>June 2025 · 8 min read</span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb" style="overflow:hidden;padding:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/DSC_1139-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Gift Guide"/></div>
+      <div class="blog-body">
+        <div class="blog-tag">Gift Guide</div>
+        <h2 class="blog-title">Best Souvenirs to Buy in Maldives</h2>
+        <p class="blog-excerpt">From lacquerware to woven mats — a curated guide to the most authentic gifts.</p>
+        <div class="blog-meta-row"><span>May 2025</span><span>5 min</span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb" style="overflow:hidden;padding:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/008-051-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Travel Souvenirs"/></div>
+      <div class="blog-body">
+        <div class="blog-tag">Travel Souvenirs</div>
+        <h2 class="blog-title">Authentic Maldivian Gifts: What to Look For</h2>
+        <p class="blog-excerpt">How to spot the real from the replica. A buyer's guide to genuine Maldivian craft.</p>
+        <div class="blog-meta-row"><span>April 2025</span><span>4 min</span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb" style="overflow:hidden;padding:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764946016_001-052-2-10-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Corporate Gifts"/></div>
+      <div class="blog-body">
+        <div class="blog-tag">Gift Guide</div>
+        <h2 class="blog-title">Corporate Gift Ideas: Maldivian Edition</h2>
+        <p class="blog-excerpt">Impress international clients with gifts that carry genuine cultural weight.</p>
+        <div class="blog-meta-row"><span>March 2025</span><span>4 min</span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb" style="overflow:hidden;padding:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/003-014-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="New Launches"/></div>
+      <div class="blog-body">
+        <div class="blog-tag">New Launches</div>
+        <h2 class="blog-title">New Arrivals: Summer 2025 Collection</h2>
+        <p class="blog-excerpt">Three new artisans. Six new products. The warmth of the atolls, bottled.</p>
+        <div class="blog-meta-row"><span>June 2025</span><span>3 min</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ACCOUNT PAGE ══ -->
+<div class="page" id="page-account">
+  <!-- Login state -->
+  <div id="login-view">
+    <div class="auth-card">
+      <div class="auth-title">Welcome Back</div>
+      <p class="auth-sub">Sign in to access your orders, wishlist & loyalty rewards</p>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" placeholder="••••••••"/>
+      </div>
+      <button class="btn-primary btn-full" onclick="doLogin()" style="margin-bottom:14px;">Sign In</button>
+      <div class="auth-divider"><span>or</span></div>
+      <button class="btn-outline" onclick="doLogin()">Create an Account</button>
+    </div>
+  </div>
+
+  <!-- Logged-in state -->
+  <div id="account-view" style="display:none;">
+    <div class="account-layout">
+      <aside class="account-sidebar">
+        <div class="account-avatar">👤</div>
+        <div class="account-name">Aisha Hassan</div>
+        <div class="account-email">aisha@example.com</div>
+        <nav class="account-nav">
+          <a href="#" class="active" onclick="switchAccountPanel('orders',this)">📦 Order History</a>
+          <a href="#" onclick="switchAccountPanel('wishlist',this)">♡ Wishlist</a>
+          <a href="#" onclick="switchAccountPanel('loyalty',this)">⭐ Loyalty Rewards</a>
+          <a href="#" onclick="doLogout()">← Sign Out</a>
+        </nav>
+      </aside>
+      <main>
+        <!-- Orders -->
+        <div class="account-panel active" id="panel-orders">
+          <h2 class="panel-title">Order History</h2>
+          <div class="order-card">
+            <div><div class="order-id">#LS-2891</div><div class="order-date">18 May 2025 · 2 items · $46.50</div></div>
+            <span class="order-status status-delivered">Delivered</span>
+          </div>
+          <div class="order-card">
+            <div><div class="order-id">#LS-2756</div><div class="order-date">2 April 2025 · 1 item · $18.50</div></div>
+            <span class="order-status status-delivered">Delivered</span>
+          </div>
+          <div class="order-card">
+            <div><div class="order-id">#LS-3012</div><div class="order-date">1 June 2025 · 3 items · $74.00</div></div>
+            <span class="order-status status-shipped">Shipped</span>
+          </div>
+        </div>
+        <!-- Wishlist -->
+        <div class="account-panel" id="panel-wishlist">
+          <h2 class="panel-title">My Wishlist</h2>
+          <div class="wishlist-grid">
+            <div class="wishlist-item">
+              <div class="wishlist-thumb" style="overflow:hidden;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/003-014-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Dhoni"/></div>
+              <div class="wishlist-body">
+                <div class="wishlist-name">Dhoni Ruh Lakudi 24"</div>
+                <div class="wishlist-price">MVR 7,500 · ~$487</div>
+                <button class="btn-sm" onclick="showToast('Added to cart!')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="wishlist-item">
+              <div class="wishlist-thumb" style="overflow:hidden;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764946016_001-052-2-10-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Dhalhu Laajehi"/></div>
+              <div class="wishlist-body">
+                <div class="wishlist-name">Dhalhu Laajehi 8"</div>
+                <div class="wishlist-price">MVR 2,230 · ~$145</div>
+                <button class="btn-sm" onclick="showToast('Added to cart!')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="wishlist-item">
+              <div class="wishlist-thumb" style="overflow:hidden;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/008-0512-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Key Chain Vase"/></div>
+              <div class="wishlist-body">
+                <div class="wishlist-name">Key Chain Vase – Painted</div>
+                <div class="wishlist-price">MVR 50 · ~$3.25</div>
+                <button class="btn-sm" onclick="showToast('Added to cart!')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Loyalty -->
+        <div class="account-panel" id="panel-loyalty">
+          <h2 class="panel-title">Loyalty Rewards</h2>
+          <div class="loyalty-card">
+            <div class="loyalty-tier">🏅 Coral Tier — Island Collector</div>
+            <div class="loyalty-points">1,240 <span style="font-size:1.4rem;font-weight:300;">pts</span></div>
+            <div class="loyalty-sub">Worth MVR 62 · Use on your next order</div>
+            <div class="loyalty-bar-wrap"><div class="loyalty-bar"></div></div>
+            <div class="loyalty-progress-label">1,240 / 2,000 pts to reach Pearl Tier</div>
+          </div>
+          <h3 style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Your Perks</h3>
+          <div class="loyalty-perks">
+            <div class="perk-card"><div class="perk-icon">🎁</div><div class="perk-name">Birthday Gift</div><div class="perk-desc">Free item on your birthday month</div></div>
+            <div class="perk-card"><div class="perk-icon">🚢</div><div class="perk-name">Free Shipping</div><div class="perk-desc">On all orders over MVR 300</div></div>
+            <div class="perk-card"><div class="perk-icon">🔓</div><div class="perk-name">Early Access</div><div class="perk-desc">New launches 48hrs before public</div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CART PAGE ══ -->
+<div class="page" id="page-cart">
+  <div class="cart-layout">
+    <div>
+      <h2 class="cart-title">Your Cart <span style="font-size:1rem;color:var(--muted);font-family:'DM Sans',sans-serif;">(2 items)</span></h2>
+      <div class="cart-item">
+        <div class="cart-item-img" style="overflow:hidden;padding:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764942232_001-029-7-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""/></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">Maldivian Lacquerware Vase</div>
+          <div class="cart-item-variant">Custom message: "To the family"</div>
+          <div class="cart-item-actions">
+            <div class="qty-picker">
+              <button class="qty-btn" style="font-size:.9rem;width:28px;height:34px;" onclick="this.nextElementSibling.value=Math.max(1,parseInt(this.nextElementSibling.value)-1)">−</button>
+              <input type="number" value="1" readonly style="width:32px;text-align:center;border:none;background:none;font-size:.85rem;"/>
+              <button class="qty-btn" style="font-size:.9rem;width:28px;height:34px;" onclick="this.previousElementSibling.value=parseInt(this.previousElementSibling.value)+1">+</button>
+            </div>
+            <button class="cart-remove">Remove</button>
+          </div>
+        </div>
+        <div class="cart-item-price">$18.50</div>
+      </div>
+      <div class="cart-item">
+        <div class="cart-item-img" style="overflow:hidden;padding:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/009-018-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""/></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">Thundu Kunaa Mat</div>
+          <div class="cart-item-variant">No personalization</div>
+          <div class="cart-item-actions">
+            <div class="qty-picker">
+              <button class="qty-btn" style="font-size:.9rem;width:28px;height:34px;">−</button>
+              <input type="number" value="1" readonly style="width:32px;text-align:center;border:none;background:none;font-size:.85rem;"/>
+              <button class="qty-btn" style="font-size:.9rem;width:28px;height:34px;">+</button>
+            </div>
+            <button class="cart-remove">Remove</button>
+          </div>
+        </div>
+        <div class="cart-item-price">$24.00</div>
+      </div>
+    </div>
+    <div class="order-summary">
+      <div class="summary-title">Order Summary</div>
+      <div class="summary-row"><span>Subtotal</span><span>$42.50</span></div>
+      <div class="summary-row"><span>Shipping</span><span>Calculated next</span></div>
+      <div class="summary-row"><span>Discount</span><span>—</span></div>
+      <div class="promo-row">
+        <input type="text" class="promo-input" placeholder="Promo code"/>
+        <button class="btn-sm" onclick="showToast('Promo applied!')">Apply</button>
+      </div>
+      <div class="summary-row summary-total"><span>Total</span><span>$42.50</span></div>
+      <button class="btn-primary btn-full" style="margin-top:14px;" onclick="showPage('checkout')">Proceed to Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CHECKOUT PAGE ══ -->
+<div class="page" id="page-checkout">
+  <div class="checkout-layout">
+    <div>
+      <!-- Steps -->
+      <div class="checkout-steps">
+        <div class="step-item done"><div class="step-num">✓</div><div class="step-label">Cart</div></div>
+        <div class="step-item active"><div class="step-num">2</div><div class="step-label">Info</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-label">Shipping</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-label">Payment</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-label">Confirm</div></div>
+      </div>
+
+      <!-- Step 2: Customer Info -->
+      <div class="checkout-section" id="co-info">
+        <div class="checkout-section-title">Customer Information</div>
+        <div class="form-row">
+          <div><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Aisha"/></div>
+          <div><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Hassan"/></div>
+        </div>
+        <div class="form-row full"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="aisha@example.com"/></div>
+        <div class="form-row full"><label class="form-label">Phone</label><input type="tel" class="form-input" placeholder="+960 xxx xxxx"/></div>
+        <div class="form-row full"><label class="form-label">Address</label><input type="text" class="form-input" placeholder="Street address"/></div>
+        <div class="form-row">
+          <div><label class="form-label">City</label><input type="text" class="form-input" placeholder="Malé"/></div>
+          <div><label class="form-label">Country</label><input type="text" class="form-input" placeholder="Maldives"/></div>
+        </div>
+        <button class="btn-primary" style="margin-top:6px;" onclick="advanceCheckout()">Continue to Shipping →</button>
+      </div>
+
+      <!-- Step 3: Shipping -->
+      <div class="checkout-section" id="co-shipping" style="opacity:.5;pointer-events:none;">
+        <div class="checkout-section-title">Shipping Method</div>
+        <div class="shipping-options">
+          <div class="shipping-option selected">
+            <input type="radio" name="ship" checked/>
+            <div class="shipping-option-info"><div class="shipping-name">Standard Shipping</div><div class="shipping-days">3–7 business days</div></div>
+            <div class="shipping-price">Free</div>
+          </div>
+          <div class="shipping-option">
+            <input type="radio" name="ship"/>
+            <div class="shipping-option-info"><div class="shipping-name">Express Shipping</div><div class="shipping-days">1–2 business days</div></div>
+            <div class="shipping-price">$8.00</div>
+          </div>
+          <div class="shipping-option">
+            <input type="radio" name="ship"/>
+            <div class="shipping-option-info"><div class="shipping-name">International Courier</div><div class="shipping-days">7–14 days · DHL</div></div>
+            <div class="shipping-price">$18.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Payment -->
+      <div class="checkout-section" id="co-payment" style="opacity:.5;pointer-events:none;">
+        <div class="checkout-section-title">Payment</div>
+        <div class="payment-method">
+          <label class="payment-option selected">
+            <input type="radio" name="pay" checked/>
+            <span class="payment-logo">🏦</span>
+            <div class="payment-option-info"><div class="payment-option-name">BML Payment Gateway</div><div class="payment-option-desc">Maldivian bank cards — MVR transactions</div></div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="pay"/>
+            <span class="payment-logo">💳</span>
+            <div class="payment-option-info"><div class="payment-option-name">Stripe — International Cards</div><div class="payment-option-desc">Visa, Mastercard, Amex — USD/EUR</div></div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="pay"/>
+            <span class="payment-logo">🏧</span>
+            <div class="payment-option-info"><div class="payment-option-name">Bank Transfer</div><div class="payment-option-desc">Manual transfer · Order held for 24hrs</div></div>
+          </label>
+        </div>
+        <button class="btn-primary" style="margin-top:18px;" onclick="showPage('confirmation')">Place Order →</button>
+      </div>
+    </div>
+
+    <!-- Summary sidebar -->
+    <div class="order-summary">
+      <div class="summary-title">Order</div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="width:44px;height:44px;overflow:hidden;border-radius:2px;flex-shrink:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2026/03/1764942232_001-029-7-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""/></div>
+        <div style="flex:1;font-size:.82rem;">Lacquerware Vase <span style="color:var(--muted);">×1</span></div>
+        <div style="font-size:.85rem;font-weight:600;">MVR 285</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="width:44px;height:44px;overflow:hidden;border-radius:2px;flex-shrink:0;"><img src="https://lostsouvenirs.mv/wp-content/uploads/2025/12/009-018-600x600.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""/></div>
+        <div style="flex:1;font-size:.82rem;">Kaashi Painted Shell <span style="color:var(--muted);">×1</span></div>
+        <div style="font-size:.85rem;font-weight:600;">MVR 150</div>
+      </div>
+      <div class="summary-row"><span>Subtotal</span><span>$42.50</span></div>
+      <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+      <div class="summary-row summary-total"><span>Total</span><span>$42.50</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ORDER CONFIRMATION PAGE ══ -->
+<div class="page" id="page-confirmation">
+  <div class="confirm-card">
+    <div class="confirm-icon">✅</div>
+    <h2 class="confirm-title">Order Confirmed!</h2>
+    <p class="confirm-sub">Thank you for supporting Maldivian craftsmanship. Your order is being prepared with care.</p>
+    <div class="confirm-order-num">
+      Order <strong>#LS-3048</strong> · Estimated delivery: <strong>10–12 June 2025</strong>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:20px;">A confirmation email has been sent to aisha@example.com</p>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button class="btn-primary" onclick="showPage('account');switchAccountPanel('orders',null)">View Orders</button>
+      <button class="btn-outline" style="padding:10px 20px;" onclick="showPage('product')">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT PAGE ══ -->
+<div class="page" id="page-contact">
+  <div class="contact-layout">
+    <div>
+      <h1 class="contact-title">Get in<br><em style="font-style:italic;color:var(--coral);">Touch</em></h1>
+      <p style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:8px;">We're a small team based in Malé. Whether you're ordering a custom gift, need help with a purchase, or just want to know more about Maldivian craft — we'd love to hear from you.</p>
+      <div class="contact-channels">
+        <a href="https://wa.me/9601234567" class="channel-card" target="_blank">
+          <span class="channel-icon">💬</span>
+          <div><div class="channel-name">WhatsApp</div><div class="channel-handle">+960 123 4567</div></div>
+        </a>
+        <a href="viber://chat?number=9601234567" class="channel-card">
+          <span class="channel-icon">📱</span>
+          <div><div class="channel-name">Viber</div><div class="channel-handle">+960 123 4567</div></div>
+        </a>
+        <a href="mailto:hello@lostsouvenirs.mv" class="channel-card">
+          <span class="channel-icon">✉️</span>
+          <div><div class="channel-name">Email</div><div class="channel-handle">hello@lostsouvenirs.mv</div></div>
+        </a>
+      </div>
+      <div class="map-placeholder">
+        <span style="font-size:2rem;">📍</span>
+        <span>Malé, Kaafu Atoll, Maldives</span>
+        <span style="font-size:.75rem;">[Map integration — Google Maps embed]</span>
+      </div>
+    </div>
+    <div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:28px;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;margin-bottom:20px;">Send a Message</h3>
+        <div class="form-group"><label class="form-label">Name</label><input type="text" class="form-input" placeholder="Your name"/></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@example.com"/></div>
+        <div class="form-group"><label class="form-label">Subject</label>
+          <select class="form-input" style="appearance:none;">
+            <option>General Enquiry</option>
+            <option>Order Support</option>
+            <option>Custom / Bulk Order</option>
+            <option>Artisan Partnership</option>
+            <option>Media / Press</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" rows="5" placeholder="How can we help?" style="resize:vertical;"></textarea></div>
+        <button class="btn-primary btn-full" onclick="showToast('Message sent! We'll reply within 24hrs.')">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FAQ PAGE ══ -->
+<div class="page" id="page-faq">
+  <div class="faq-layout">
+    <h1 class="faq-page-title">Frequently Asked <em style="font-style:italic;color:var(--coral);">Questions</em></h1>
+    <p class="faq-subtitle">Everything you need to know about orders, shipping, and our products.</p>
+
+    <div class="faq-section-title">Shipping Policy</div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How long does delivery take? <em class="faq-chevron">▾</em></div>
+      <div class="faq-a"><p>Within Maldives: 1–3 business days. International standard: 7–14 days. Express international via DHL: 3–5 days. All orders are dispatched from Malé within 48 hours of placement.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do you ship internationally? <em class="faq-chevron">▾</em></div>
+      <div class="faq-a"><p>Yes — we ship worldwide. International orders are processed in USD via Stripe. Shipping costs are calculated at checkout based on weight and destination country.</p></div>
+    </div>
+
+    <div class="faq-section-title">Returns Policy</div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I return or exchange an item? <em class="faq-chevron">▾</em></div>
+      <div class="faq-a"><p>We accept returns within 14 days of delivery for items in their original, undamaged condition. Personalised items cannot be returned unless they arrive damaged or defective. To initiate a return, email hello@lostsouvenirs.mv with your order number and reason.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What if my item arrives damaged? <em class="faq-chevron">▾</em></div>
+      <div class="faq-a"><p>We take great care in packaging every order. If your item arrives damaged, please send us a photo within 48 hours and we will arrange a replacement or full refund at no cost to you.</p></div>
+    </div>
+
+    <div class="faq-section-title">Privacy Policy</div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How is my personal data used? <em class="faq-chevron">▾</em></div>
+      <div class="faq-a"><p>Your data is used solely to process orders and improve your shopping experience. We never sell personal information to third parties. Payment data is encrypted and handled by BML or Stripe — we never store card details.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are my payments secure? <em class="faq-chevron">▾</em></div>
+      <div class="faq-a"><p>All payments are processed over HTTPS through certified payment gateways (BML or Stripe). Your card details are never stored on our servers.</p></div>
+    </div>
+
+    <div class="faq-section-title">Products</div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are the products truly handmade? <em class="faq-chevron">▾</em></div>
+      <div class="faq-a"><p>Every piece in our collection is sourced directly from verified Maldivian artisans. We personally visit workshops, authenticate techniques, and accompany every product with an artisan story card so you know exactly who made your piece and how.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I place a custom or bulk corporate order? <em class="faq-chevron">▾</em></div>
+      <div class="faq-a"><p>Absolutely. We work with hotels, airlines, and companies on bespoke corporate gifting. Contact us via the Contact page or WhatsApp to discuss quantities, personalisation, and pricing.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Lost Souvenirs</div>
+      <p class="footer-tagline">Malé, Maldives — Celebrating craft, culture, and the stories behind every handmade object.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('product')">Lacquerware</a></li>
+        <li><a href="#">Woodwork</a></li>
+        <li><a href="#">Woven Goods</a></li>
+        <li><a href="#">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+        <li><a href="#" onclick="showPage('faq')">FAQ</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        <li><a href="https://lost-souvenirs.vercel.app/about.html">About Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Account</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('account')">Login / Register</a></li>
+        <li><a href="#" onclick="showPage('cart')">Cart</a></li>
+        <li><a href="#">Loyalty Rewards</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lost Souvenirs. All rights reserved.</span>
+    <span>MSME Finalist 2025 ✦ Malé, Maldives</span>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Image gallery switch ──
+  function switchImg(thumb, url) {
+    document.getElementById('main-img-el').src = url;
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  }
+
+  // ── Page routing ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + id) || document.getElementById('page-product');
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Update nav active states
+    document.querySelectorAll('.nav-links a, .nav-icons a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+  }
+
+  // ── Product tabs ──
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+  }
+
+  // ── Currency toggle ──
+  const prices = { usd: { main: '$18.50 USD', alt: 'MVR 285' }, mvr: { main: 'MVR 285', alt: '$18.50 USD' } };
+  function switchCurrency(cur) {
+    document.getElementById('price-display').textContent = prices[cur].main;
+    document.getElementById('price-alt').textContent = prices[cur].alt;
+    document.getElementById('toggle-usd').classList.toggle('active', cur === 'usd');
+    document.getElementById('toggle-mvr').classList.toggle('active', cur === 'mvr');
+  }
+
+  // ── Quantity ──
+  function adjustQty(delta) {
+    const el = document.getElementById('qty');
+    el.value = Math.max(1, parseInt(el.value) + delta);
+  }
+
+  // ── Cart / Wishlist ──
+  function addToCart() { showToast('Added to cart! 🛒'); }
+  function addToWishlist() { showToast('Saved to wishlist ♡'); }
+
+  // ── Personalization btns ──
+  document.querySelectorAll('.pers-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pers-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // ── Account ──
+  function doLogin() {
+    document.getElementById('login-view').style.display = 'none';
+    document.getElementById('account-view').style.display = 'block';
+  }
+  function doLogout() {
+    document.getElementById('login-view').style.display = 'block';
+    document.getElementById('account-view').style.display = 'none';
+  }
+  function switchAccountPanel(name, el) {
+    document.querySelectorAll('.account-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.account-nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  // ── Checkout advance ──
+  function advanceCheckout() {
+    const shipping = document.getElementById('co-shipping');
+    const payment = document.getElementById('co-payment');
+    shipping.style.opacity = '1'; shipping.style.pointerEvents = 'auto';
+    payment.style.opacity = '1'; payment.style.pointerEvents = 'auto';
+    // Advance step indicators
+    document.querySelectorAll('.step-item')[2].classList.add('active');
+    document.querySelectorAll('.step-item')[3].classList.add('active');
+    showToast('Shipping & payment unlocked ✓');
+  }
+
+  // ── FAQ accordion ──
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // ── Blog filters ──
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // ── Payment & shipping selection ──
+  document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+  document.querySelectorAll('.shipping-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.shipping-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  // ── Toast ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+</script>
+</body>
+</html>
